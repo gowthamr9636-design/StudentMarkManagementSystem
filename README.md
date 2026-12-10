@@ -20,49 +20,7 @@ Database	MySQL
 API Architecture	RESTful Web Services
 Build Tool	Maven
 API Testing	Postman
-📁 Project Structure
-text
-StudentMarkManagementSystem
-│
-├── src
-│   │
-│   ├── main
-│   │   │
-│   │   ├── java
-│   │   │   └── com.example.markmanagement
-│   │   │       │
-│   │   │       ├── controller
-│   │   │       │   └── MarkController.java
-│   │   │       │
-│   │   │       ├── service
-│   │   │       │   ├── MarkService.java
-│   │   │       │   └── MarkServiceImpl.java
-│   │   │       │
-│   │   │       ├── repository
-│   │   │       │   └── MarkRepository.java
-│   │   │       │
-│   │   │       ├── entity
-│   │   │       │   └── StudentMark.java
-│   │   │       │
-│   │   │       ├── dto
-│   │   │       │   └── StudentMarkDTO.java
-│   │   │       │
-│   │   │       └── MarkManagementApplication.java
-│   │   │
-│   │   └── resources
-│   │       └── application.properties
-│   │
-│   └── test
-│
-├── frontend
-│   ├── index.html
-│   ├── css
-│   │   └── style.css
-│   └── js
-│       └── script.js
-│
-├── pom.xml
-└── README.md
+
 
 🏛️ Application Architecture – 4 Layer Architecture
 1. Presentation Layer – Controller
