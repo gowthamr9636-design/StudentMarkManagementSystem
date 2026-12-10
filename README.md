@@ -86,6 +86,165 @@ findTopNByOrderByMarksDesc(Pageable pageable);
 
 These methods support threshold filtering, case-insensitive subject searching, and top-N scorer retrieval.
 
+
+🔗 Student Mark Management System – REST API Endpoints
+Base URL:
+
+
+text
+http://localhost:8080/api/v1/marks
+1. Student CRUD Operations
+No.
+
+Operation
+
+HTTP Method
+
+Endpoint
+
+Status
+
+1
+
+Add Student Marks
+
+POST
+
+/api/v1/marks
+
+201 CREATED
+
+2
+
+Display All Marks
+
+GET
+
+/api/v1/marks
+
+200 OK
+
+3
+
+Get Marks By ID
+
+GET
+
+/api/v1/marks/{studentId}
+
+200 OK
+
+4
+
+Update Student Marks
+
+PUT
+
+/api/v1/marks/{studentId}
+
+200 OK
+
+5
+
+Delete Student Marks
+
+DELETE
+
+/api/v1/marks/{studentId}
+
+204 NO CONTENT
+
+2. Student Reports
+No.
+
+Operation
+
+HTTP Method
+
+Endpoint
+
+Query Parameter
+
+Status
+
+6
+
+Threshold Report
+
+GET
+
+/api/v1/marks/reports/threshold
+
+minMarks
+
+200 OK
+
+7
+
+Subject-Wise Report
+
+GET
+
+/api/v1/marks/reports/subject
+
+subject
+
+200 OK
+
+8
+
+Top Scorers Report
+
+GET
+
+/api/v1/marks/reports/top
+
+limit
+
+200 OK
+
+3. Example API Requests
+Add Student Marks
+
+
+http
+POST /api/v1/marks
+Display All Student Marks
+
+
+http
+GET /api/v1/marks
+Get Student By ID
+
+
+http
+GET /api/v1/marks/1
+Update Student Marks
+
+
+http
+PUT /api/v1/marks/1
+Delete Student Marks
+
+
+http
+DELETE /api/v1/marks/1
+Threshold Report
+
+
+http
+GET /api/v1/marks/reports/threshold?minMarks=75
+Subject-Wise Report
+
+
+http
+GET /api/v1/marks/reports/subject?subject=Java
+Top 5 Scorers
+
+
+http
+GET /api/v1/marks/reports/top?limit=5
+
 ✨ Key Features
 Complete CRUD operations for student marks.
 Add and manage student examination records.
