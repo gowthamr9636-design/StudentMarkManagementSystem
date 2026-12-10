@@ -155,7 +155,7 @@ GitHub: Your GitHub Profile
 
 #IMAGES
 
-!([DASHBOARD]([url](https://github.com/gowthamr9636-design/StudentMarkManagementSystem/blob/main/DASHBOARD.png)))
-[ADD DETAILS](https://github.com/gowthamr9636-design/StudentMarkManagementSystem/blob/main/ADD%20DETAILS.png?raw=true)
+![DASHBOARD](https://github.com/gowthamr9636-design/StudentMarkManagementSystem/blob/main/DASHBOARD.png?raw=true)
+![ADD DETAILS](https://github.com/gowthamr9636-design/StudentMarkManagementSystem/blob/main/ADD%20DETAILS.png?raw=true)
 !([EDIT DETAILS]([url](https://github.com/gowthamr9636-design/StudentMarkManagementSystem/blob/main/EDIT%20DETAILS.png)))
 !([DELETE DETAILS]([url](https://github.com/gowthamr9636-design/StudentMarkManagementSystem/blob/main/DELETE%20DETAILS.png)))
