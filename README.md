@@ -4,112 +4,95 @@ https://studentmarkmanagementsystem-production.up.railway.app/
 
 
 🎓 Student Mark Management System
-📌 Project Description
 
-The Student Mark Management System is a full-stack web application developed using Spring Boot, Spring Data JPA, MySQL, HTML, CSS, Bootstrap, and JavaScript.
+A full-stack Student Mark Management System developed using Spring Boot, Spring Data JPA, MySQL, HTML, CSS, Bootstrap, and JavaScript.
 
-The application is designed to manage student examination marks efficiently. It allows users to add, view, update, and delete student mark records. It also provides report-generation features such as threshold-based filtering, subject-wise searching, and top-N student scorer rankings.
-
-The project follows a 4-Layer Architecture to ensure proper separation of concerns, maintainability, scalability, and code reusability.
+This application helps manage student examination records efficiently. It supports adding, viewing, updating, and deleting student marks, along with threshold-based filtering, subject-wise reports, and top-N scorer rankings.
 
 🚀 Technologies Used
-Backend
-Java
-Spring Boot
-Spring Data JPA
-Hibernate ORM
-RESTful Web Services
-Maven
-Frontend
-HTML5
-CSS3
-Bootstrap
-JavaScript
-Database
-MySQL
-API Testing
-Postman
-🏗️ Project Structure
+Category	Technologies
+Programming Language	Java
+Backend Framework	Spring Boot
+Persistence	Spring Data JPA
+ORM Framework	Hibernate
+Frontend	HTML5, CSS3, Bootstrap, JavaScript
+Database	MySQL
+API Architecture	RESTful Web Services
+Build Tool	Maven
+API Testing	Postman
+📁 Project Structure
 text
-StudentMarkManagementSystem/
+StudentMarkManagementSystem
 │
-├── src/
-│   ├── main/
-│   │   ├── java/com/example/markmanagement/
-│   │   │
-│   │   ├── controller/
-│   │   │   └── MarkController.java
-│   │   │
-│   │   ├── service/
-│   │   │   ├── MarkService.java
-│   │   │   └── MarkServiceImpl.java
-│   │   │
-│   │   ├── repository/
-│   │   │   └── MarkRepository.java
-│   │   │
-│   │   ├── entity/
-│   │   │   └── StudentMark.java
-│   │   │
-│   │   ├── dto/
-│   │   │   └── StudentMarkDTO.java
-│   │   │
-│   │   └── MarkManagementApplication.java
+├── src
 │   │
-│   └── resources/
-│       └── application.properties
+│   ├── main
+│   │   │
+│   │   ├── java
+│   │   │   └── com.example.markmanagement
+│   │   │       │
+│   │   │       ├── controller
+│   │   │       │   └── MarkController.java
+│   │   │       │
+│   │   │       ├── service
+│   │   │       │   ├── MarkService.java
+│   │   │       │   └── MarkServiceImpl.java
+│   │   │       │
+│   │   │       ├── repository
+│   │   │       │   └── MarkRepository.java
+│   │   │       │
+│   │   │       ├── entity
+│   │   │       │   └── StudentMark.java
+│   │   │       │
+│   │   │       ├── dto
+│   │   │       │   └── StudentMarkDTO.java
+│   │   │       │
+│   │   │       └── MarkManagementApplication.java
+│   │   │
+│   │   └── resources
+│   │       └── application.properties
+│   │
+│   └── test
 │
-├── frontend/
+├── frontend
 │   ├── index.html
-│   ├── css/
+│   ├── css
 │   │   └── style.css
-│   └── js/
+│   └── js
 │       └── script.js
 │
 ├── pom.xml
 └── README.md
 
-🏛️ Application Architecture – 4 Layers
-Layer 1: Presentation Layer (REST Controller)
+🏛️ Application Architecture – 4 Layer Architecture
+1. Presentation Layer – Controller
+Handles HTTP requests and responses.
+Exposes REST API endpoints.
+Accepts request bodies, path variables, and query parameters.
+Returns appropriate HTTP status codes.
 
 Class: MarkController.java
 
-Handles incoming HTTP requests and responses.
-Exposes REST API endpoints.
-Accepts request bodies, path variables, and query parameters.
-Returns appropriate HTTP status codes and response data.
-Provides CRUD and reporting endpoints.
-Layer 2: Business Logic Layer (Service)
+2. Business Logic Layer – Service
+Implements application business logic.
+Validates marks between 0 and 100.
+Ensures subject names are not blank.
+Handles student mark processing.
+Implements top-N scorer ranking using Pageable.
 
 Classes: MarkService.java, MarkServiceImpl.java
 
-Implements application business logic.
-Validates marks within the range of 0–100.
-Ensures subject names are not blank.
-Processes student mark records.
-Implements threshold and subject-wise filtering.
-Retrieves top-N scorers using Pageable.
-Layer 3: Persistence Layer (Spring Data JPA)
+3. Persistence Layer – Spring Data JPA
+Handles database operations.
+Uses JpaRepository for CRUD operations.
+Implements custom derived query methods.
+Supports filtering and sorting.
 
 Class: MarkRepository.java
 
-Extends JpaRepository<StudentMark, Integer>.
-Performs database operations.
-Implements custom derived query methods.
-Supports filtering and sorting of student records.
-
-Custom Repository Methods:
-
-java
-findByMarksGreaterThanEqual(Integer minMarks);
-
-findBySubjectIgnoreCase(String subject);
-
-findTopNByOrderByMarksDesc(Pageable pageable);
-
-Layer 4: Database Layer (MySQL)
-
-Table Name: StudentMarks
-
+4. Database Layer – MySQL
+Stores student examination records.
+Uses the StudentMarks table.
 Column	Data Type	Constraint
 StudentID	INT	Primary Key, Auto Increment
 StudentName	VARCHAR(100)	NOT NULL
@@ -118,128 +101,70 @@ Marks	INT	NOT NULL
 ExamDate	DATE	NOT NULL
 🔗 REST API Endpoints
 
-Base URL:
+Base URL
 
-text
 http://localhost:8080/api/v1/marks
 
-CRUD Operations
-No.	Operation	HTTP Method	Endpoint	Status
-1	Add Student Marks	POST	/api/v1/marks	201 CREATED
-2	Display All Marks	GET	/api/v1/marks	200 OK
-3	Get Marks By ID	GET	/api/v1/marks/{studentId}	200 OK
-4	Update Student Marks	PUT	/api/v1/marks/{studentId}	200 OK
-5	Delete Student Marks	DELETE	/api/v1/marks/{studentId}	204 NO CONTENT
-Reports & Filtering Operations
-No.	Operation	HTTP Method	Endpoint	Status
-6	Threshold Report	GET	/api/v1/marks/reports/threshold?minMarks=75	200 OK
-7	Subject-Wise Report	GET	/api/v1/marks/reports/subject?subject=Java	200 OK
-8	Top Scorers Report	GET	/api/v1/marks/reports/top?limit=5	200 OK
-API Request Examples
+Student CRUD Operations
+Operation	Method	Endpoint	Status
+Add Student Marks	POST	/api/v1/marks	201
+Display All Marks	GET	/api/v1/marks	200
+Get Marks By ID	GET	/api/v1/marks/{studentId}	200
+Update Student Marks	PUT	/api/v1/marks/{studentId}	200
+Delete Student Marks	DELETE	/api/v1/marks/{studentId}	204
+Reports & Filtering
+Operation	Method	Endpoint	Status
+Threshold Report	GET	/api/v1/marks/reports/threshold?minMarks=75	200
+Subject-Wise Report	GET	/api/v1/marks/reports/subject?subject=Java	200
+Top Scorers Report	GET	/api/v1/marks/reports/top?limit=5	200
+⚙️ Custom Repository Methods
+java
+findByMarksGreaterThanEqual(Integer minMarks);
 
-1. Add Student Marks – POST
+findBySubjectIgnoreCase(String subject);
 
-json
-{
-  "studentName": "Rahul",
-  "subject": "Java",
-  "marks": 95,
-  "examDate": "2026-12-10"
-}
+findTopNByOrderByMarksDesc(Pageable pageable);
 
 
-2. Get Student By ID – GET
+These methods support threshold filtering, case-insensitive subject searching, and top-N scorer retrieval.
 
-text
-/api/v1/marks/1
-
-
-3. Update Student Marks – PUT
-
-json
-{
-  "studentName": "Rahul Kumar",
-  "subject": "Spring Boot",
-  "marks": 98,
-  "examDate": "2026-12-10"
-}
-
-
-4. Delete Student Marks – DELETE
-
-text
-/api/v1/marks/1
-
-
-5. Threshold Report – GET
-
-text
-/api/v1/marks/reports/threshold?minMarks=75
-
-
-6. Subject-Wise Report – GET
-
-text
-/api/v1/marks/reports/subject?subject=Java
-
-
-7. Top Scorers Report – GET
-
-text
-/api/v1/marks/reports/top?limit=5
-
-✨ Frontend Features
-Responsive user interface using HTML and Bootstrap.
-Student marks entry form.
-Input fields for student name, subject, marks, and exam date.
-Date selection using HTML date input.
-Display all student records in a table.
-Edit and Delete actions for student records.
-Minimum marks threshold filter.
-Subject-wise report generation.
-Top-N scorer selection.
-Visual highlighting of pass and distinction categories (if implemented).
-JavaScript integration with Spring Boot REST APIs.
-⚙️ Backend Features
-RESTful API development using Spring Boot.
-Complete CRUD operations.
-Four-layer architecture.
-DTO-based request and response handling.
-Spring Data JPA repository integration.
-MySQL database connectivity.
-Business logic implementation using Service architecture.
-Marks validation between 0 and 100.
-Subject non-blank validation.
-Custom derived query methods.
+✨ Key Features
+Complete CRUD operations for student marks.
+Add and manage student examination records.
+Search student records using Student ID.
+Update and delete student marks.
+Marks validation (0–100).
+Subject name validation.
 Threshold-based marks filtering.
+Subject-wise report generation.
 Case-insensitive subject searching.
 Top-N scorer ranking using Pageable.
-Appropriate HTTP response status codes.
+DTO-based request and response handling.
+Responsive frontend using Bootstrap.
+REST API integration with JavaScript.
+MySQL database integration.
 💡 Advantages
-Easy Management: Simplifies student marks management through a centralized application.
-Time Saving: Reduces manual work involved in managing student examination records.
-Data Accuracy: Validations help prevent invalid marks and blank subject names.
-Efficient Searching: Allows filtering based on marks and subjects.
-Quick Ranking: Retrieves top-performing students using pagination.
-Maintainability: Four-layer architecture makes the application easier to modify and maintain.
+Easy Management: Simplifies student examination record management.
+Data Validation: Prevents invalid marks and blank subject names.
+Efficient Searching: Provides threshold-based and subject-wise filtering.
+Quick Ranking: Retrieves top-performing students efficiently.
+Maintainability: Four-layer architecture separates responsibilities.
 Reusability: Service and repository components promote reusable code.
-Scalability: Modular architecture supports future enhancements.
-User-Friendly Interface: Bootstrap provides a responsive and accessible frontend.
+Scalability: Modular design supports future enhancements.
+User-Friendly: Responsive frontend makes student record management easier.
 🎯 Conclusion
 
-The Student Mark Management System demonstrates the practical implementation of full-stack application development using Spring Boot, RESTful Web Services, Spring Data JPA, MySQL, HTML, Bootstrap, and JavaScript.
+The Student Mark Management System demonstrates the practical implementation of full-stack application development using Spring Boot, RESTful Web Services, Spring Data JPA, MySQL, HTML, CSS, Bootstrap, and JavaScript.
 
-The application provides an efficient way to manage student examination records through CRUD operations, validation, threshold-based reports, subject-wise filtering, and top-N scorer rankings.
+It provides an efficient solution for managing student examination records through CRUD operations, business validations, custom database queries, threshold reports, subject-wise filtering, and top-N scorer rankings.
 
-This project demonstrates practical knowledge of Java backend development, REST API design, database integration, frontend development, and layered software architecture.
-
-It also provides a foundation for developing scalable, maintainable, and real-world student management applications.
+This project demonstrates practical knowledge of Java backend development, REST API design, database integration, frontend development, and four-layer architecture.
 
 👨‍💻 Author
 
 Your Name
 
-GitHub: https://github.com/your-username
+GitHub: Your GitHub Profile
 
 ⭐ If you find this project useful, don't forget to star the repository!
 
